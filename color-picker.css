@@ -1,0 +1,117 @@
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background-color: #0f0f1a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #1a1a2e;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #ffc107;
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        #colorPreview {
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #FF6B6B;
+            color: black;
+            font-size: 32px;
+            font-weight: bold;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .control {
+            margin: 20px 0;
+        }
+
+        .control label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        #redSlider {
+            accent-color: red;
+        }
+
+        #greenSlider {
+            accent-color: green;
+        }
+
+        #blueSlider {
+            accent-color: #4b80ff;
+        }
+
+        .hex-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        #hexInput {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background: #0f0f1a;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        #copyBtn {
+            background: #ffc107;
+            color: black;
+        }
+
+        #copyBtn.copied {
+            background: #2ecc71;
+        }
+
+        #rgbDisplay {
+            text-align: center;
+            direction: ltr;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }

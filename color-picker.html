@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>أداة اختيار الألوان</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background-color: #0f0f1a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #1a1a2e;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #ffc107;
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        #colorPreview {
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #FF6B6B;
+            color: black;
+            font-size: 32px;
+            font-weight: bold;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .control {
+            margin: 20px 0;
+        }
+
+        .control label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        #redSlider {
+            accent-color: red;
+        }
+
+        #greenSlider {
+            accent-color: green;
+        }
+
+        #blueSlider {
+            accent-color: #4b80ff;
+        }
+
+        .hex-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        #hexInput {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background: #0f0f1a;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        #copyBtn {
+            background: #ffc107;
+            color: black;
+        }
+
+        #copyBtn.copied {
+            background: #2ecc71;
+        }
+
+        #rgbDisplay {
+            text-align: center;
+            direction: ltr;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .actions button {
+            flex: 1;
+        }
+
+        #applyBtn {
+            background: #ffc107;
+            color: black;
+        }
+
+        #resetBtn {
+            background: #44445a;
+            color: white;
+        }
+
+        #presetColors {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .preset-color {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .preset-color.selected {
+            border: 3px solid white;
+            transform: scale(1.15);
+        }
+
+        footer {
+            text-align: center;
+            color: #aaa;
+            margin-top: 30px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>جامعة الأقصى</h1>
+
+        <h2>أداة اختيار الألوان</h2>
+
+        <div id="colorPreview">#FF6B6B</div>
+
+        <div class="control">
+            <label>
+                الأحمر (Red)
+                <span id="redValue">255</span>
+            </label>
+
+            <input type="range"
+                   id="redSlider"
+                   min="0"
+                   max="255"
+                   value="255">
+        </div>
+
+        <div class="control">
+            <label>
+                الأخضر (Green)
+                <span id="greenValue">107</span>
+            </label>
+
+            <input type="range"
+                   id="greenSlider"
+                   min="0"
+                   max="255"
+                   value="107">
+        </div>
+
+        <div class="control">
+            <label>
+                الأزرق (Blue)
+                <span id="blueValue">107</span>
+            </label>
+
+            <input type="range"
+                   id="blueSlider"
+                   min="0"
+                   max="255"
+                   value="107">
+        </div>
+
+        <div class="hex-group">
+
+            <label for="hexInput">HEX:</label>
+
+            <input type="text"
+                   id="hexInput"
+                   value="#FF6B6B">
+
+            <button id="copyBtn">نسخ</button>
+
+        </div>
+
+        <p id="rgbDisplay">rgb(255, 107, 107)</p>
+
+        <div class="actions">
+
+            <button id="applyBtn">
+                تطبيق اللون على خلفية الصفحة
+            </button>
+
+            <button id="resetBtn">
+                إعادة الخلفية الأصلية
+            </button>
+
+        </div>
+
+        <h2>ألوان جاهزة</h2>
+
+        <div id="presetColors">
+
+            <div class="preset-color"
+                 data-color="#FF6B6B"
+                 style="background:#FF6B6B"></div>
+
+            <div class="preset-color"
+                 data-color="#4ECDC4"
+                 style="background:#4ECDC4"></div>
+
+            <div class="preset-color"
+                 data-color="#FFD93D"
+                 style="background:#FFD93D"></div>
+
+            <div class="preset-color"
+                 data-color="#6C5CE7"
+                 style="background:#6C5CE7"></div>
+
+            <div class="preset-color"
+                 data-color="#2ECC71"
+                 style="background:#2ECC71"></div>
+
+            <div class="preset-color"
+                 data-color="#3498DB"
+                 style="background:#3498DB"></div>
+
+            <div class="preset-color"
+                 data-color="#FFFFFF"
+                 style="background:#FFFFFF"></div>
+
+            <div class="preset-color"
+                 data-color="#000000"
+                 style="background:#000000"></div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        جامعة الأقصى — كلية الإدارة
+
+        <br>
+
+        تصميم وإدارة مواقع الإنترنت 1
+    </footer>
+
+    <script src="color-picker.js"></script>
+
+</body>
+</html>
